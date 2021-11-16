@@ -17,7 +17,7 @@ We're going to take care of the image recognition part to recognize customers an
 - [ ] Web interface
 
 ## Protocol Arduino - Bridge
-[FF] [Sensor ID] [Data type] [Data size] [Data] [FE]
+[FF] [Sensor ID] [Data size] [Data] [FE]
 - in the bridge there should be some kind of dictionary that converts the Sensor ID to the actual sensor to understand what data we get
 
 ## Data Model (Protocol Bridge - Cloud)
