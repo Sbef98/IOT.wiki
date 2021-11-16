@@ -17,7 +17,9 @@ We're going to take care of the image recognition part to recognize customers an
 - [ ] Web interface
 
 ## Protocol Arduino - Bridge
-[FF] [Sensor ID] [Data size] [Data] [FE]
+[FF] [Flags] [Sensor ID] [Data size] [Data] [FE]
+- Flags explanation: 
+  - the first bit (from the right) represents the initialization flag, which tells to the bridge if this is the first time we are sending a message about this sensor or not. If it's set to zero, the  [Data] field will contain some informations (like the type of data we are going to send/expect) and not the actual datas. After sending the first message, it waits for the bridge to reply assigning an actual ID to that sensor. If the first flag is set to one instead, the data sent are just the actual values read from the sensors.
 - in the bridge there should be some kind of dictionary that converts the Sensor ID to the actual sensor to understand what data we get
 
 ## Data Model (Protocol Bridge - Cloud)
