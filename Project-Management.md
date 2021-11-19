@@ -1,10 +1,11 @@
 # Notes
 ## Bridge duties
 ### Image recognition
-We're going to take care of the image recognition part to recognize customers and estimated sex, age etc... locally, for the following reasons:
+We're going to take care of the image recognition part to recognize customers and estimate sex, age etc... locally, for the following reasons:
 - Images of people are not going to the cloud => better privacy
-- The bridge is already taking care of processing the raw datas, so that only clean an ready to use datas are sent to the cloud
+- The bridge is already taking care of processing the raw data, so that only clean and ready to use data are sent to the cloud
 - We are selling more expensive hardware to the customers instead of paying higher amounts of money on the server subscription
+- normal Webcam
 
 ## TODO:
 - [ ] Finding a good library for people recognition
@@ -19,7 +20,7 @@ We're going to take care of the image recognition part to recognize customers an
 ## Protocol Arduino - Bridge
 [FF] [Flags] [Sensor ID] [Data size] [Data] [FE]
 - Flags explanation: 
-  - the first bit (from the right) represents the initialization flag, which tells to the bridge if this is the first time we are sending a message about this sensor or not. If it's set to zero, the  [Data] field will contain some informations (like the type of data we are going to send/expect) and not the actual datas. After sending the first message, it waits for the bridge to reply assigning an actual ID to that sensor. If the first flag is set to one instead, the data sent are just the actual values read from the sensors.
+  - the first bit (from the right) represents the initialization flag, which tells to the bridge if this is the first time we are sending a message about this sensor or not. If it's set to zero, the  [Data] field will contain the datatype of a new sensor used and not the actual data. After sending the first message, it waits for the bridge to reply assigning an ID to that sensor. If the first flag is set to one instead, the data sent are just the actual values read from the sensors.
 - in the bridge there should be some kind of dictionary that converts the Sensor ID to the actual sensor to understand what data we get
 
 ## Data Model (Protocol Bridge - Cloud)
@@ -59,8 +60,8 @@ We're going to take care of the image recognition part to recognize customers an
 - [ ] Basic web interface to manage bridge sensors/actuator
 - [ ] Telegram bot
 - [ ] who is inside the shop (all the people)
-- [ ] the AI in the cloud should somehow get feedback on wether or not the decision that it took in the past was good or not
+- [ ] the AI in the cloud should somehow get feedback on whether or not the decision that it took in the past was good or not
 - [ ] a shop with multiple rooms
 
 ## Things to ask the lecturer:
- - [ ] Camera cable
+
