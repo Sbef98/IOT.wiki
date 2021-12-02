@@ -16,12 +16,18 @@ We're going to take care of the image recognition part to recognize customers an
 - [ ] can an Arduino recognize images? or how do we make the microcontroller recognize the images (having two seperate programms run on the microcontroller part?)
 - [ ] Check how to save the datas to the DB (group data by message from bridge to cloud => message_id)
 - [ ] Web interface
+- [ ] bridge should tell the arduino "start I am listening"
 
 ## Protocol Arduino - Bridge
 [FF] [Flags] [Sensor ID] [Data size] [Data] [FE]
 - Flags explanation: 
   - the first bit (from the right) represents the initialization flag, which tells to the bridge if this is the first time we are sending a message about this sensor or not. If it's set to zero, the  [Data] field will contain the datatype of a new sensor used and not the actual data. After sending the first message, it waits for the bridge to reply assigning an ID to that sensor. If the first flag is set to one instead, the data sent are just the actual values read from the sensors.
 - in the bridge there should be some kind of dictionary that converts the Sensor ID to the actual sensor to understand what data we get
+
+### Flags
+`10000000` initialize sensor
+`01000000` I want to only send a debug message
+`00100000` Actuator is initialized
 
 ## Data Model (Protocol Bridge - Cloud)
 ```json
