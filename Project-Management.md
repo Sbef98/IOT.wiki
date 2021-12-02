@@ -25,9 +25,9 @@ We're going to take care of the image recognition part to recognize customers an
 - in the bridge there should be some kind of dictionary that converts the Sensor ID to the actual sensor to understand what data we get
 
 ### Flags
-`10000000` initialize sensor
-`01000000` I want to only send a debug message
-`00100000` Actuator is initialized
+- `10000000` initialize sensor
+- `01000000` I want to only send a debug message
+- `00100000` Actuator is initialized
 
 ## Data Model (Protocol Bridge - Cloud)
 ```json
